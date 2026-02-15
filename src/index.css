@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+    --font-body: 'Outfit', sans-serif;
+    --font-heading: 'Syne', sans-serif;
+    --color-dark: #050505;
+    --color-card: #0a0a0a;
+}
+
+:root {
+    --bg-color: #050505;
+    --bg-card: #0a0a0a;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --accent: #ffffff;
+    --glass: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --font-heading: 'Syne', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+    body {
+        @apply bg-dark text-white font-body selection:bg-white selection:text-black;
+        overflow-x: hidden;
+        cursor: none;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-heading;
+    }
+}
+
+@layer components {
+    .glass {
+        @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08];
+    }
+
+    .clickable {
+        cursor: none;
+    }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* --- Hide Default Cursor --- */
+button,
+a,
+.clickable {
+    cursor: none;
+}
+
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #222;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #444;
+}
